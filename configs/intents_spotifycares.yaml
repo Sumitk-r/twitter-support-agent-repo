@@ -1,0 +1,213 @@
+brand: SpotifyCares
+default_intent: unclear_or_other
+
+intents:
+  - name: account_access
+    definition: Login, password, hacked account, username, email, or account recovery issues.
+    keywords:
+      - login
+      - log in
+      - sign in
+      - password
+      - reset
+      - account locked
+      - hacked
+      - cannot access
+      - can't access
+      - email changed
+    escalation_default: true
+    auto_handle_safe: false
+    escalation_reason: Account access usually requires verification or private account details.
+    reply_template_auto: "Sorry you're having trouble getting in. Try resetting your password from Spotify's account page, and let us know if that does not work."
+    reply_template_escalate: "Sorry you're having trouble getting into your account. We'll need to look closer, so please continue in DM and do not share private details publicly."
+
+  - name: billing_subscription
+    definition: Charges, refunds, payment failure, unexpected billing, cancellation billing, or subscription status.
+    keywords:
+      - charged
+      - charge
+      - billing
+      - bill
+      - refund
+      - payment
+      - premium
+      - subscription
+      - cancel
+      - cancellation
+      - invoice
+      - card
+      - paid
+    escalation_default: true
+    auto_handle_safe: false
+    escalation_reason: Billing and refund cases require account-specific review.
+    reply_template_auto: "Sorry for the billing trouble. Please check your account receipts and subscription page first; if anything still looks wrong, we can take a closer look."
+    reply_template_escalate: "Sorry for the billing trouble. We'll need to review the account-specific details, so please continue in DM and do not post payment information publicly."
+
+  - name: plan_management
+    definition: Premium plan changes, Duo, Family, Student, invitations, upgrades, downgrades, or plan eligibility.
+    keywords:
+      - family
+      - duo
+      - student
+      - plan
+      - invite
+      - invitation
+      - upgrade
+      - downgrade
+      - premium family
+      - premium duo
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: Plan questions are often answerable publicly unless they require account verification.
+    reply_template_auto: "Thanks for reaching out. Plan and invite settings can usually be managed from your account page. If the invite still fails, send us a DM so we can check the details."
+    reply_template_escalate: "Thanks for reaching out. Since this may depend on your account or plan eligibility, please continue in DM so we can check it safely."
+
+  - name: app_bug
+    definition: App crash, install, update, loading, cache, bug, or device-specific app problem.
+    keywords:
+      - app
+      - crash
+      - crashing
+      - bug
+      - error
+      - update
+      - install
+      - reinstall
+      - cache
+      - loading
+      - blank screen
+      - freezes
+      - frozen
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: App issues can often be handled with public troubleshooting unless account data is needed.
+    reply_template_auto: "Sorry the app is acting up. Try updating Spotify, restarting the device, and reinstalling the app if needed. If it keeps happening, send us the device and app version in DM."
+    reply_template_escalate: "Sorry the app is acting up. We'll need more details to troubleshoot, so please send us the device, OS, and app version in DM."
+
+  - name: playback_issue
+    definition: Songs will not play, buffering, offline playback, skipping, audio quality, or streaming failure.
+    keywords:
+      - won't play
+      - cant play
+      - can't play
+      - not playing
+      - playback
+      - buffering
+      - offline
+      - skipping
+      - skips
+      - sound
+      - audio
+      - stream
+      - streaming
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: Playback issues are usually safe for first-line troubleshooting.
+    reply_template_auto: "Sorry playback is giving you trouble. Try restarting the app, checking your connection, and toggling offline mode. If it continues, send us the device details in DM."
+    reply_template_escalate: "Sorry playback is giving you trouble. Please send us the device, app version, and whether this happens on Wi-Fi or mobile data in DM."
+
+  - name: playlist_library
+    definition: Missing playlists, saved music, library sync, playlist collaboration, or playlist changes.
+    keywords:
+      - playlist
+      - playlists
+      - library
+      - saved songs
+      - liked songs
+      - followers
+      - collaborative
+      - missing songs
+      - disappeared
+      - deleted
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: Missing or changed library content may require account-specific investigation.
+    reply_template_auto: "Sorry about the playlist trouble. Please check whether you're logged into the right account and refresh the app."
+    reply_template_escalate: "Sorry about the playlist trouble. We'll need to check account-specific details, so please continue in DM with the playlist name and what changed."
+
+  - name: device_connectivity
+    definition: Spotify Connect, speakers, Bluetooth, Chromecast, car, smart TV, console, or device linking.
+    keywords:
+      - connect
+      - speaker
+      - speakers
+      - bluetooth
+      - chromecast
+      - alexa
+      - sonos
+      - tv
+      - car
+      - console
+      - device
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: Device connection problems can usually start with public troubleshooting.
+    reply_template_auto: "Sorry the connection is not cooperating. Make sure both devices are on the same network, restart Spotify on each device, and try reconnecting."
+    reply_template_escalate: "Sorry the connection is not cooperating. Please send the device models and what you have tried in DM so we can dig in."
+
+  - name: content_availability
+    definition: Missing albums, unavailable songs, region availability, artist/catalog requests, or release questions.
+    keywords:
+      - unavailable
+      - missing album
+      - missing song
+      - region
+      - country
+      - not available
+      - release
+      - artist
+      - album
+      - catalog
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: Catalog availability can usually be answered generally.
+    reply_template_auto: "Thanks for flagging this. Availability can vary by region and licensing. We'll pass the feedback along, and you can also check again later in case it changes."
+    reply_template_escalate: "Thanks for flagging this. Please send us the track or album link and your region in DM so we can check the details."
+
+  - name: feedback_complaint
+    definition: Negative sentiment, complaint, product feedback, policy frustration, or poor support experience.
+    keywords:
+      - angry
+      - annoyed
+      - terrible
+      - awful
+      - useless
+      - hate
+      - worst
+      - disappointed
+      - complaint
+      - no one
+      - nobody
+    escalation_default: true
+    auto_handle_safe: false
+    escalation_reason: High-frustration complaints should be reviewed by a human.
+    reply_template_auto: "We're sorry this has been frustrating. Thanks for taking the time to tell us what happened."
+    reply_template_escalate: "We're sorry this has been frustrating. We'd like a human on the team to take a closer look, so please continue in DM with the details."
+
+  - name: how_to_account_settings
+    definition: General how-to questions about settings, profile, country, notifications, privacy, or preferences.
+    keywords:
+      - how do i
+      - how can i
+      - change
+      - settings
+      - profile
+      - username
+      - country
+      - notifications
+      - privacy
+      - email preferences
+    escalation_default: false
+    auto_handle_safe: true
+    escalation_reason: General how-to questions are safe if they do not require account lookup.
+    reply_template_auto: "You can usually manage that from your account or app settings. If you run into an error, send us the exact step that fails and we can help."
+    reply_template_escalate: "This may depend on your account settings, so please continue in DM and we can help safely."
+
+  - name: unclear_or_other
+    definition: The issue is unclear, unsupported by the taxonomy, too short, or has multiple unrelated issues.
+    keywords: []
+    escalation_default: true
+    auto_handle_safe: false
+    escalation_reason: The message is unclear or outside the supported intent set.
+    reply_template_auto: "Thanks for reaching out. Could you share a little more detail about what is happening?"
+    reply_template_escalate: "Thanks for reaching out. We need a bit more context before advising, so please continue in DM with the details."

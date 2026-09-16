@@ -1,0 +1,269 @@
+{
+  "n_gold": 150,
+  "n_predictions": 150,
+  "n_joined": 150,
+  "intent": {
+    "accuracy": 0.7733333333333333,
+    "macro_f1": 0.7481087575461441,
+    "classification_report": {
+      "account_access": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.888888888888889,
+        "support": 13
+      },
+      "app_bug": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8421052631578948,
+        "support": 18
+      },
+      "billing_subscription": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9,
+        "support": 19
+      },
+      "content_availability": {
+        "precision": 0.8148148148148148,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7333333333333333,
+        "support": 33
+      },
+      "device_connectivity": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1
+      },
+      "feedback_complaint": {
+        "precision": 0.7692307692307693,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7142857142857142,
+        "support": 15
+      },
+      "how_to_account_settings": {
+        "precision": 0.7333333333333333,
+        "recall": 0.8461538461538461,
+        "f1-score": 0.7857142857142856,
+        "support": 13
+      },
+      "plan_management": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.923076923076923,
+        "support": 14
+      },
+      "playback_issue": {
+        "precision": 0.5,
+        "recall": 0.2222222222222222,
+        "f1-score": 0.30769230769230765,
+        "support": 9
+      },
+      "playlist_library": {
+        "precision": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.4444444444444444,
+        "support": 3
+      },
+      "unclear_or_other": {
+        "precision": 0.5882352941176471,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.6896551724137931,
+        "support": 12
+      },
+      "accuracy": 0.7733333333333333,
+      "macro avg": {
+        "precision": 0.7502939326468738,
+        "recall": 0.7743805901700639,
+        "f1-score": 0.7481087575461441,
+        "support": 150
+      },
+      "weighted avg": {
+        "precision": 0.7823205247911129,
+        "recall": 0.7733333333333333,
+        "f1-score": 0.7682901654371709,
+        "support": 150
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "account_access",
+        "app_bug",
+        "billing_subscription",
+        "content_availability",
+        "device_connectivity",
+        "feedback_complaint",
+        "how_to_account_settings",
+        "plan_management",
+        "playback_issue",
+        "playlist_library",
+        "unclear_or_other"
+      ],
+      "matrix": [
+        [
+          12,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          22,
+          0,
+          1,
+          4,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          10,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "baselines": {
+    "majority_intent": {
+      "label": "content_availability",
+      "accuracy": 0.22,
+      "macro_f1": 0.03278688524590164
+    }
+  },
+  "escalation": {
+    "accuracy": 0.8933333333333333,
+    "precision": 0.8048780487804879,
+    "recall": 1.0,
+    "f1": 0.8918918918918919,
+    "false_negatives": 0
+  },
+  "judge_human_agreement": {
+    "n": 60,
+    "agreement": 1.0,
+    "cohen_kappa": 1.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "n": 60,
+  "agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "confusion_matrix": {
+    "labels": [
+      "human_false",
+      "human_true"
+    ],
+    "judge_false_human_false": 36,
+    "judge_true_human_false": 0,
+    "judge_false_human_true": 0,
+    "judge_true_human_true": 24
+  }
+}

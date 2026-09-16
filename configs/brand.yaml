@@ -1,0 +1,27 @@
+brand: SpotifyCares
+raw_csv: data/raw/twcs.csv
+processed_pairs: data/processed/spotifycares_pairs.csv
+intents_config: configs/intents_spotifycares.yaml
+golden_set: data/golden/golden_set.csv
+
+style_notes:
+  - Keep replies concise enough for Twitter.
+  - Acknowledge frustration before giving instructions.
+  - Do not claim account access or make refund promises.
+  - Move account-specific and billing issues to DM or human review.
+
+retrieval:
+  top_k: 4
+  min_similarity: 0.08
+
+escalation:
+  low_confidence_threshold: 0.25
+  high_risk_terms:
+    - hacked
+    - fraud
+    - chargeback
+    - lawsuit
+    - legal
+    - stolen
+    - scam
+    - police
